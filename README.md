@@ -7,9 +7,10 @@ Two interactive Tableau dashboards that turn large tables of raw data into a few
 
 Each workbook has a main dashboard and an advanced dashboard, with KPI cards, calculated fields, filters and click actions that update every chart together.
 
-![Insurance Claims & Fraud Analytics dashboard](images/1_insurance_claims_fraud_dashboard.png)
-
+**▶ Open the dashboards in your browser (no Tableau needed):** https://tushaalgadiya-hue.github.io/tableau-business-dashboards/
 **▶ Video walkthrough:** [`video/dashboard_walkthrough.mp4`](video/dashboard_walkthrough.mp4) (8½ minutes, both dashboards explained)
+
+![Insurance Claims & Fraud Analytics dashboard](images/1_insurance_claims_fraud_dashboard.png)
 
 ---
 
@@ -21,6 +22,15 @@ In both cases the most useful finding was hidden behind the overall number:
 
 - The overall fraud rate is 24.7%, but for **Major Damage** claims it is **60.5%**.
 - The overall conversion rate is 11.75%, but the bank made the **most contacts in May**, the month with the **lowest success (6.7%)**.
+
+### What I did, step by step
+1. **Picked a business question** for each dataset, and the person who would use the answer.
+2. **Cleaned the data**: removed an empty column, replaced "?" with "Unknown", checked for duplicates and odd values.
+3. **Built calculated fields** in Tableau (fraud rate, fraud exposure, conversion rate, age, balance and call bands, month order).
+4. **Designed the KPIs and charts**: each chart answers one smaller question, and the KPIs sit on the left so the big numbers are always visible.
+5. **Added interactivity**: filter cards and dashboard actions, so one click on an age band, a day or a customer segment updates the whole dashboard.
+6. **Wrote up the findings and recommendations** in the report.
+7. **Rebuilt both workbooks as a web page** so anyone can use them from GitHub without installing Tableau (see *Web version* below).
 
 ---
 
@@ -146,6 +156,26 @@ and clicking the previous-campaign donut opens the dataset's page (a URL action)
 
 ---
 
+## Web version (no Tableau needed)
+
+[`index.html`](index.html) is a chart-for-chart copy of the four Tableau dashboards that runs in any browser. It is published with GitHub Pages at
+**https://tushaalgadiya-hue.github.io/tableau-business-dashboards/**
+
+- **Same layout and charts:** KPI cards on the left, the same chart types (stacked bars, filled map, donut, highlight tables, treemaps,
+  lollipop, butterfly, packed bubbles, dual-axis bar and line), the same colours and the same titles.
+- **Same numbers:** every chart is calculated live from the full CSV data with the same formulas as the Tableau calculated fields
+  (for example *Fraud Rate = fraud claims ÷ claims*, *Conversion Rate = subscriptions ÷ customers*). The KPIs match the workbooks exactly.
+- **Same interactivity:** the incident type and target filter cards, and the dashboard actions: click an age band or a day (insurance),
+  or a bar segment for an age group and marital status (bank), to filter the other charts. Hover over any mark for a tooltip.
+  In Tableau the bank segment action ran on hover; on the web it runs on click so the page does not jump while you move the mouse.
+- **How it is built:** [`analysis/build_web_data.py`](analysis/build_web_data.py) packs both CSV files into `web/data.js`;
+  [`web/app.js`](web/app.js) draws the charts with [Apache ECharts](https://echarts.apache.org/) (bubble packing with d3-hierarchy,
+  state shapes from us-atlas). All libraries are stored in the `web/` folder, so the page does not depend on any other website.
+
+| Web version: insurance | Web version: bank marketing |
+|---|---|
+| ![](images/5_web_version_insurance.png) | ![](images/6_web_version_bank.png) |
+
 ## Check the numbers yourself
 
 [`analysis/check_numbers.py`](analysis/check_numbers.py) recalculates every KPI and finding above directly from the CSV files with pandas,
@@ -158,6 +188,9 @@ python analysis/check_numbers.py
 
 ## How to open the dashboards
 
+**In a browser:** open the link above, or download the repository and double-click `index.html`.
+
+**In Tableau:**
 1. Install **Tableau Public** (free) from https://public.tableau.com, or Tableau Desktop / Tableau Reader.
 2. Open a file from the `dashboards/` folder. The data is packaged inside each `.twbx`, so nothing else is needed.
 3. Use the tabs at the bottom to switch between the main and the advanced dashboard.
@@ -188,9 +221,13 @@ python analysis/check_numbers.py
 │   ├── insurance_claims_clean.csv
 │   └── bank_marketing_campaign.csv
 ├── images/                                       screenshots of all four dashboards
+├── index.html                                    web version of all four dashboards
+├── web/                                          chart code (app.js), packed data (data.js) and libraries
 ├── video/dashboard_walkthrough.mp4               8½-minute walkthrough
-├── analysis/check_numbers.py                     recalculates every KPI with pandas
-└── report/BI_Project_Report.pdf                  full project report
+├── analysis/
+│   ├── check_numbers.py                          recalculates every KPI with pandas
+│   └── build_web_data.py                         builds web/data.js from the CSV files
+└── report/Dashboards_Project_Report.pdf          full project report
 ```
 
 ## More screenshots
@@ -210,6 +247,10 @@ python analysis/check_numbers.py
   and Mendeley Data ([doi:10.17632/992mh7dk9y.2](https://doi.org/10.17632/992mh7dk9y.2)).
 - **Bank marketing:** a version of the UCI Bank Marketing dataset with renamed columns
   ([UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/222/bank+marketing); Moro, Cortez & Rita, 2014).
+
+## Libraries used by the web version
+[Apache ECharts](https://echarts.apache.org/) (Apache License 2.0) · [d3-hierarchy](https://github.com/d3/d3-hierarchy) (ISC) ·
+[us-atlas](https://github.com/topojson/us-atlas) (ISC, based on US Census Bureau shapes)
 
 ## Author
 **Tushaal Gadiya**, B.Sc. Data Science, Christ University, Bengaluru.

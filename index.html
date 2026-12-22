@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance Claims & Bank Marketing Dashboards – Tushaal Gadiya</title>
+<style>
+  :root { --text: #333; --muted: #6b6b6b; --line: #e3e3e3; --page: #f3f3f3; --card: #fff; --accent: #4e79a7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  header.site { background: #fff; border-bottom: 1px solid var(--line); }
+  .site-in { max-width: 1500px; margin: 0 auto; padding: 14px 20px 0; }
+  .site h1 { font-size: 18px; margin: 0; font-weight: 650; }
+  .site p { margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
+  .site p a { color: var(--accent); }
+  nav.tabs { display: flex; gap: 2px; flex-wrap: wrap; }
+  nav.tabs a { padding: 8px 14px; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; text-decoration: none;
+               color: var(--muted); background: #f7f7f7; font-size: 13.5px; }
+  nav.tabs a[aria-current="page"] { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 2px 0 #fff; position: relative; top: 1px; }
+  main { max-width: 1500px; margin: 0 auto; padding: 14px 20px 30px; }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; background: #fff; border: 1px solid var(--line);
+             border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; }
+  .filters b { font-weight: 600; margin-right: 4px; }
+  .filters label { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; cursor: pointer; }
+  .chip { background: #eef3f9; border: 1px solid #c9d8ea; color: #234; border-radius: 999px; padding: 2px 4px 2px 10px; display: inline-flex; gap: 6px; align-items: center; }
+  .chip button { border: 0; background: transparent; cursor: pointer; font-size: 14px; color: #456; padding: 0 4px; }
+  .hint { color: var(--muted); }
+  .reset { margin-left: auto; font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--line); background: #fff; border-radius: 7px; cursor: pointer; }
+  .reset:hover, .chip button:hover { background: #f0f0f0; }
+  .dash { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px 16px; }
+  .dash > h2 { font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", "Oswald", sans-serif; font-weight: 400; font-size: 30px;
+               text-align: center; text-decoration: underline; text-underline-offset: 4px; margin: 4px 0 10px; letter-spacing: .2px; color: #111; }
+  .layout { display: grid; grid-template-columns: 190px 1fr; gap: 10px; }
+  .kpis { display: flex; flex-direction: column; justify-content: space-around; gap: 8px; }
+  .kpi .v { font-size: 46px; font-weight: 400; color: #222; line-height: 1.05; }
+  .kpi .l { font-size: 17px; color: #555; margin-top: 4px; }
+  .grid { display: grid; gap: 10px 14px; min-width: 0; }
+  .panel { min-width: 0; display: flex; flex-direction: column; }
+  .panel h3 { font-weight: 300; font-size: 22px; color: #444; margin: 2px 0 0 4px; line-height: 1.2; }
+  .panel .chart { flex: 1; min-height: 160px; }
+  /* insurance main */
+  #ins-main .grid { grid-template-columns: 1.05fr .55fr .62fr; grid-template-rows: 300px 210px 170px;
+                    grid-template-areas: "type map comp" "age conc conc" "age trend trend"; }
+  /* insurance advanced */
+  #ins-adv .grid { grid-template-columns: 1fr .62fr .58fr; grid-template-rows: 430px 230px;
+                   grid-template-areas: "tree lolli lolli" "fly pie bubble"; }
+  #ins-adv .tall { grid-row: span 1; }
+  /* bank main */
+  #bank-main .grid { grid-template-columns: 1fr .55fr .62fr; grid-template-rows: 330px 340px;
+                     grid-template-areas: "job month month" "scatter donut agemar"; }
+  /* bank advanced */
+  #bank-adv .grid { grid-template-columns: 1fr .62fr .6fr; grid-template-rows: 330px 360px;
+                    grid-template-areas: "tree mline mline" "pie bal agemar"; }
+  .about { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; color: #444; font-size: 13.5px; }
+  .about h4 { margin: 0 0 6px; font-size: 15px; }
+  .about p { margin: 4px 0; }
+  .about a { color: var(--accent); }
+  [hidden] { display: none !important; }
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+    .kpis { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+    .kpi { min-width: 150px; } .kpi .v { font-size: 32px; } .kpi .l { font-size: 14px; }
+    #ins-main .grid, #ins-adv .grid, #bank-main .grid, #bank-adv .grid {
+      grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: none; }
+    .panel { height: 340px; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="site-in">
+    <h1>Business Intelligence Dashboards: Insurance Claims & Bank Marketing</h1>
+    <p>Web version of my two Tableau dashboards, rebuilt chart for chart so they open in any browser.
+       Same data, same calculated fields, same filters. ·
+       <a href="https://github.com/tushaalgadiya-hue/tableau-business-dashboards">Tableau files, data and explanation on GitHub</a></p>
+    <nav class="tabs" aria-label="Dashboards">
+      <a href="#ins-main">Insurance Claims & Fraud</a>
+      <a href="#ins-adv">Advanced Insurance Loss & Fraud</a>
+      <a href="#bank-main">Bank Marketing Campaign</a>
+      <a href="#bank-adv">Advanced Bank Marketing</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ INSURANCE FILTER BAR (shared by both insurance dashboards) ============ -->
+  <div class="filters" id="ins-filters" role="group" aria-label="Insurance filters">
+    <b>Incident Type</b>
+    <span id="ins-types"></span>
+    <span id="ins-chips"></span>
+    <span class="hint">Click a bar in <i>Fraud by Age</i> or a point in <i>Daily Claim Trend</i> to filter the other charts.</span>
+    <button class="reset" type="button" id="ins-reset">Reset filters</button>
+  </div>
+  <!-- ============ BANK FILTER BAR (shared by both bank dashboards) ============ -->
+  <div class="filters" id="bank-filters" role="group" aria-label="Bank filters" hidden>
+    <b>Target</b>
+    <span id="bank-targets"></span>
+    <span id="bank-chips"></span>
+    <span class="hint">Click a bar segment in <i>Campaign Success by Age Group &amp; Marital Status</i> to filter the other charts.</span>
+    <button class="reset" type="button" id="bank-reset">Reset filters</button>
+  </div>
+
+  <section class="dash" id="ins-main">
+    <h2>Insurance Claims &amp; Fraud Analytics Dashboard</h2>
+    <div class="layout">
+      <div class="kpis" data-kpis="ins"></div>
+      <div class="grid">
+        <div class="panel" style="grid-area:type"><h3>Claim Value by Type</h3><div class="chart" id="c-type"></div></div>
+        <div class="panel" style="grid-area:map"><h3>Claims Map</h3><div class="chart" id="c-map"></div></div>
+        <div class="panel" style="grid-area:comp"><h3>Claim Composition</h3><div class="chart" id="c-comp"></div></div>
+        <div class="panel" style="grid-area:age"><h3>Fraud by Age</h3><div class="chart" id="c-age"></div></div>
+        <div class="panel" style="grid-area:conc"><h3>Fraud Concentration</h3><div class="chart" id="c-conc"></div></div>
+        <div class="panel" style="grid-area:trend"><h3>Daily Claim Trend</h3><div class="chart" id="c-trend"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash" id="ins-adv" hidden>
+    <h2>Advanced Insurance Loss &amp; Fraud Monitoring Dashboard</h2>
+    <div class="layout">
+      <div class="kpis" data-kpis="ins"></div>
+      <div class="grid">
+        <div class="panel" style="grid-area:tree"><h3>High-Risk States by Fraud Loss</h3><div class="chart" id="c-tree"></div></div>
+        <div class="panel" style="grid-area:lolli"><h3>Claim Amount by State</h3><div class="chart" id="c-lolli"></div></div>
+        <div class="panel" style="grid-area:fly"><h3>Vehicle Claim vs Property Claim</h3><div class="chart" id="c-fly"></div></div>
+        <div class="panel" style="grid-area:pie"><h3>Age-wise injury claim</h3><div class="chart" id="c-injpie"></div></div>
+        <div class="panel" style="grid-area:bubble"><h3>Customer vehicle claim Profile</h3><div class="chart" id="c-bubble"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash" id="bank-main" hidden>
+    <h2>Bank Marketing Campaign Analytics Dashboard</h2>
+    <div class="layout">
+      <div class="kpis" data-kpis="bank"></div>
+      <div class="grid">
+        <div class="panel" style="grid-area:job"><h3>Conversion Rate by Job</h3><div class="chart" id="c-job"></div></div>
+        <div class="panel" style="grid-area:month"><h3>Effort vs Outcome by Month</h3><div class="chart" id="c-month"></div></div>
+        <div class="panel" style="grid-area:scatter"><h3>Relationship Between Call Duration and Account Balance</h3><div class="chart" id="c-scatter"></div></div>
+        <div class="panel" style="grid-area:donut"><h3>Campaign Outcome Distribution</h3><div class="chart" id="c-donut"></div></div>
+        <div class="panel" style="grid-area:agemar"><h3>Campaign Success by Age Group &amp; Marital Status</h3><div class="chart" id="c-agemar1"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash" id="bank-adv" hidden>
+    <h2>Advanced Bank Marketing Campaign Analytics Dashboard</h2>
+    <div class="layout">
+      <div class="kpis" data-kpis="bank"></div>
+      <div class="grid">
+        <div class="panel" style="grid-area:tree"><h3>Subscription Contribution by Occupation</h3><div class="chart" id="c-subtree"></div></div>
+        <div class="panel" style="grid-area:mline"><h3>Monthly Campaign Performance</h3><div class="chart" id="c-mline"></div></div>
+        <div class="panel" style="grid-area:pie"><h3>Customer Portfolio by Occupation</h3><div class="chart" id="c-portfolio"></div></div>
+        <div class="panel" style="grid-area:bal"><h3>Average Account Balance by Job and Marital Status</h3><div class="chart" id="c-bal"></div></div>
+        <div class="panel" style="grid-area:agemar"><h3>Campaign Success by Age Group &amp; Marital Status</h3><div class="chart" id="c-agemar2"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="about">
+    <h4>About these dashboards</h4>
+    <p id="about-ins"><b>Insurance Claims &amp; Fraud</b> answers one question: where is the claim money going, and which claims should the fraud team check first?
+      It uses 1,000 motor insurance claims from 7 US states (Jan–Mar 2015). The main finding: the overall fraud rate is 24.7%, but for <b>Major Damage</b> claims it is about 60%.</p>
+    <p id="about-bank" hidden><b>Bank Marketing Campaign</b> answers one question: is the bank calling the right customers at the right time?
+      It uses 31,480 customers from a term-deposit phone campaign. The main finding: the bank contacted the most customers in <b>May</b>, the month with the lowest conversion (6.7%),
+      while March, September, October and December convert above 40%.</p>
+    <p>Every number here is calculated live from the full dataset with the same formulas as the Tableau workbooks (for example Fraud Rate = fraud claims ÷ claims,
+      Conversion Rate = subscriptions ÷ customers). Hover over any chart for details. The original <code>.twbx</code> files, the data, the report and a full explanation are in the
+      <a href="https://github.com/tushaalgadiya-hue/tableau-business-dashboards">GitHub repository</a>.</p>
+  </div>
+</main>
+
+<script src="web/echarts.min.js"></script>
+<script src="web/d3-hierarchy.min.js"></script>
+<script src="web/us_east_states.js"></script>
+<script src="web/data.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>
