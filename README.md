@@ -213,4 +213,4 @@ python analysis/check_numbers.py
 
 ## Author
 **Tushaal Gadiya**, B.Sc. Data Science, Christ University, Bengaluru.
-Business Intelligence course project, submitted to Dr. Senthil Vadivu M.
+Business Intelligence course project.
